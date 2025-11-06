@@ -30,7 +30,7 @@ const MovieReviewApp = () => {
   const fetchTrendingMovies = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`${API_URL}/movies/trending`);
+      const response = await fetch(` https://matlotlo.onrender.com/movies/trending`);
       const data = await response.json();
       setMovies(data.results.slice(0, 12));
     } catch (error) {
@@ -47,7 +47,7 @@ const MovieReviewApp = () => {
 
   const fetchAllReviews = async () => {
     try {
-      const response = await fetch(`${API_URL}/reviews`);
+      const response = await fetch(`https://matlotlo.onrender.com/reviews`);
       const data = await response.json();
       setReviews(data);
     } catch (error) {
@@ -62,7 +62,7 @@ const MovieReviewApp = () => {
     }
     try {
       setLoading(true);
-      const response = await fetch(`${API_URL}/movies/search?query=${encodeURIComponent(query)}`);
+      const response = await fetch(` https://matlotlo.onrender.com/movies/search?query=${encodeURIComponent(query)}`);
       const data = await response.json();
       setMovies(data.results.slice(0, 12));
     } catch (error) {
@@ -103,7 +103,7 @@ const MovieReviewApp = () => {
     };
     
     try {
-      const response = await fetch(`${API_URL}/reviews`, {
+      const response = await fetch(` https://matlotlo.onrender.com/reviews`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newReview)
@@ -122,7 +122,7 @@ const MovieReviewApp = () => {
 
   const handleUpdateReview = async () => {
     try {
-      const response = await fetch(`${API_URL}/reviews/${editingReview.id}`, {
+      const response = await fetch(` https://matlotlo.onrender.com/reviews/${editingReview.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -145,7 +145,7 @@ const MovieReviewApp = () => {
     if (!window.confirm('Delete this review?')) return;
     
     try {
-      await fetch(`${API_URL}/reviews/${reviewId}`, {
+      await fetch(` https://matlotlo.onrender.com/reviews/${reviewId}`, {
         method: 'DELETE'
       });
       
