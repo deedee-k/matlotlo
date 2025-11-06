@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Search, Star, Plus, Edit2, Trash2, User } from 'lucide-react';
 import './App.css';
 
-const API_URL = 'http://localhost:5000/api';
+const API_URL = 'https://matlotlo.onrender.com';
 
 const MovieReviewApp = () => {
   const [currentPage, setCurrentPage] = useState('home');
